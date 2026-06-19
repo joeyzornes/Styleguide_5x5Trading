@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>5x5 Aircraft Trading — Brand Guidelines</title>
+<style>
+@font-face{font-family:'PP Writer';src:url('Assets/_Fonts/PP Writer - Book v1.0/PPWriter-Book.woff2') format('woff2'),url('Assets/_Fonts/PP Writer - Book v1.0/PPWriter-Book.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'PP Writer';src:url('Assets/_Fonts/PP Writer - Book v1.0/PPWriter-BookItalic.woff2') format('woff2'),url('Assets/_Fonts/PP Writer - Book v1.0/PPWriter-BookItalic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-LightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-RegularItalic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Aeonik';src:url('Assets/_Fonts/Aeonik-Essentials-Desktop/_Web/Aeonik-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+
+:root{
+  --jet:#2F2F2F;        /* primary dark — dominant surface on dark slides, ink on light */
+  --platinum:#DDDDDD;   /* primary light — reversed logo, light surface accents */
+  --charcoal:#7F7F7F;   /* mid-tone — muted text, dividers, secondary labels */
+  --white:#FFFFFF;      /* clean surface — body background, text on jet */
+  --ghost:#F4F4F4;      /* near-white — subtle card backgrounds, info-card fill */
+  --steel:#C4C4C4;      /* cool light-mid — rule on ghost, swatch borders */
+  --rule:#E8E8E8;       /* dividers on white surface */
+  --rule-dark:#3A3A3A;  /* dividers on jet surface */
+
+  --surface:var(--white);
+  --ink:var(--jet);
+  --accent:var(--jet);   /* no pop colour — jet is the emphasis device on light */
+  --muted:var(--charcoal);
+
+  --serif:'PP Writer','Cormorant Garamond',Georgia,serif;   /* for feeling — headlines, display, pull-quotes */
+  --sans:'Aeonik','DM Sans',system-ui,-apple-system,sans-serif;  /* for function — body, UI, eyebrows */
+
+  --max:1280px;
+  --nav-w:240px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+p,h1,h2,h3,h4,li{overflow-wrap:break-word}
+
+/* ── Layout ── */
+.layout{display:grid;grid-template-columns:var(--nav-w) 1fr;align-items:start;min-height:100vh}
+
+/* ── Menu trigger ── */
+.menu-trigger{display:none;position:fixed;top:14px;left:14px;z-index:60;width:44px;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.12);-webkit-tap-highlight-color:transparent}
+.menu-trigger span{display:block;width:18px;height:1.5px;background:var(--ink);margin:2.5px 0;transition:transform .25s,opacity .2s}
+.menu-trigger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-trigger.open span:nth-child(2){opacity:0}
+.menu-trigger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.nav-backdrop.show{opacity:1;pointer-events:auto}
+
+/* ── Nav ── */
+.nav{position:sticky;top:0;align-self:start;height:100vh;background:var(--white);border-right:1px solid var(--rule);padding:28px 20px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.nav .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.nav .brand .mark{width:56px;height:auto;flex-shrink:0}
+.nav .brand .tagline{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);line-height:1.4}
+.nav .label{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);margin:14px 0 4px}
+.nav a.item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:5px;color:var(--jet);font-size:13px;font-weight:400;transition:background .15s,color .15s}
+.nav a.item .num{font-family:var(--serif);color:var(--charcoal);font-size:11px;width:18px;text-align:right;flex-shrink:0}
+.nav a.item:hover{background:var(--ghost)}
+.nav a.item.active{background:var(--jet);color:var(--white)}
+.nav a.item.active .num{color:var(--platinum)}
+.nav .foot{margin-top:auto;font-size:11px;color:var(--charcoal);line-height:1.6;padding-top:20px;border-top:1px solid var(--rule)}
+
+/* ── Main column ── */
+main{padding:48px 52px 96px}
+.doc-head{max-width:var(--max);margin:0 auto 28px}
+.doc-head .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);font-weight:400}
+.doc-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.012em;margin:6px 0 0}
+.doc-head h1 em{font-style:normal}
+.doc-head p{margin:8px 0 0;color:var(--charcoal);max-width:560px;font-size:14px}
+
+/* ── Slide framework ── */
+section.slide{max-width:var(--max);margin:0 auto 24px;position:relative;overflow:hidden;background:var(--white);border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -28px rgba(0,0,0,.14);display:flex;flex-direction:column}
+section.slide.dark{background:var(--jet);color:var(--white);border-color:var(--jet)}
+section.slide.ghost{background:var(--ghost);border-color:var(--rule)}
+section.slide .pad{position:relative;padding:clamp(36px,4vw,56px) clamp(40px,4.5vw,64px) clamp(48px,5vw,72px);display:flex;flex-direction:column;flex:1;min-height:min(700px,calc((100vw - var(--nav-w) - 104px)*.5625));box-sizing:border-box}
+section.slide .pad.short{min-height:min(480px,calc((100vw - var(--nav-w) - 104px)*.38))}
+section.slide .pad.tall{min-height:min(820px,calc((100vw - var(--nav-w) - 104px)*.68))}
+section.slide .pageno{position:absolute;right:18px;bottom:14px;font-family:var(--serif);color:var(--charcoal);font-size:11px}
+section.slide.dark .pageno{color:var(--rule-dark)}
+.anchor{position:absolute;top:-80px}
+
+/* ── Typography tokens ── */
+.eyebrow{display:inline-flex;align-items:baseline;gap:10px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);font-weight:400}
+.eyebrow.light{color:var(--charcoal)}
+.dark .eyebrow{color:var(--platinum)}
+.eyebrow .n{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--charcoal);line-height:1}
+.dark .eyebrow .n{color:var(--platinum)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.016em;line-height:1.06;margin:0}
+.display em{font-style:normal}
+.h2{font-size:clamp(32px,4.2vw,52px)}
+.h3{font-size:clamp(24px,3.2vw,36px)}
+.h4{font-size:clamp(18px,2vw,22px)}
+.lede{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.6;color:var(--charcoal);max-width:60ch}
+.dark .lede{color:var(--platinum)}
+
+/* ── Layout helpers ── */
+.twoCol{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,3.5vw,48px);flex:1;align-items:start}
+.twoColEven{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.5vw,48px);flex:1;align-items:start}
+.threeCol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,34px);flex:1}
+.fourCol{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+.rule{height:1px;background:var(--rule);margin:14px 0}
+.dark .rule{background:var(--rule-dark)}
+.mt4{margin-top:clamp(28px,3.5vw,48px)}
+
+/* ── Info card ── */
+.info-card{background:var(--ghost);border:1px solid var(--rule);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.dark .info-card{background:var(--rule-dark);border-color:var(--rule-dark)}
+.info-card .card-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);font-weight:400}
+.dark .info-card .card-label{color:var(--platinum)}
+.info-card .card-head{font-family:var(--serif);font-size:18px;line-height:1.2}
+.info-card .card-body{font-size:13.5px;line-height:1.6;color:var(--charcoal)}
+.dark .info-card .card-body{color:var(--platinum)}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+ul.clean li{font-size:13.5px;line-height:1.5;position:relative;padding-left:16px}
+ul.clean li::before{content:'';width:4px;height:4px;background:var(--jet);border-radius:50%;position:absolute;left:0;top:8px}
+.dark ul.clean li::before{background:var(--platinum)}
+
+/* ── Logo grid ── */
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;flex:1}
+.logo-stage{display:flex;flex-direction:column}
+.logo-stage-inner{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px;min-height:160px}
+.logo-stage-inner.on-white{background:var(--white);border:1px solid var(--rule)}
+.logo-stage-inner.on-jet{background:var(--jet)}
+.logo-stage-inner.on-ghost{background:var(--ghost);border:1px solid var(--rule)}
+.logo-stage-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);padding:10px 0 6px;text-align:center}
+.logo-divider{width:1px;background:var(--rule);align-self:stretch;margin:0}
+
+/* ── Color swatches ── */
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1}
+.swatch{display:flex;flex-direction:column;border-radius:4px;overflow:hidden;border:1px solid var(--rule);min-height:200px}
+.swatch-color{flex:1}
+.swatch-info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:3px}
+.swatch-role{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal)}
+.swatch-name{font-family:var(--serif);font-size:17px;line-height:1.1}
+.swatch-hex{font-size:11px;color:var(--charcoal);font-weight:400;letter-spacing:.04em}
+
+/* ── Voice pairs ── */
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;flex:1}
+.pair-card{border-radius:4px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.pair-card.do{background:var(--ghost);border:1px solid var(--rule)}
+.pair-card.dont{background:var(--jet);color:var(--white)}
+.pair-tag{display:inline-block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;padding:3px 9px;border-radius:2px;font-weight:700;align-self:flex-start}
+.pair-card.do .pair-tag{background:var(--jet);color:var(--white)}
+.pair-card.dont .pair-tag{background:var(--platinum);color:var(--jet)}
+.pair-quote{font-family:var(--serif);font-size:18px;line-height:1.25}
+.pair-why{font-size:12.5px;line-height:1.55;color:var(--charcoal);border-top:1px solid var(--rule);padding-top:10px;margin-top:2px}
+.pair-card.dont .pair-why{color:var(--platinum);border-top-color:var(--rule-dark)}
+
+/* ── Misuse grid ── */
+.misuse{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+.misuse-tile{background:var(--ghost);border:1px solid var(--rule);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:160px}
+.misuse-tile .dont-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--jet);font-weight:700}
+.misuse-tile .misuse-cap{font-size:11.5px;line-height:1.45;color:var(--charcoal);margin-top:auto}
+.misuse-mark-wrap{flex:1;display:flex;align-items:center;justify-content:center}
+
+/* ── Type specimens ── */
+.type-table{width:100%;border-collapse:collapse}
+.type-table tr{border-bottom:1px solid var(--rule)}
+.dark .type-table tr{border-bottom-color:var(--rule-dark)}
+.type-table td{padding:10px 0;vertical-align:middle}
+.type-table td:first-child{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);width:90px;padding-right:16px;white-space:nowrap}
+.dark .type-table td:first-child{color:var(--platinum)}
+
+/* ── Photo tiles ── */
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+.photo-tile{position:relative;border-radius:4px;overflow:hidden;min-height:200px;background:var(--jet);display:flex;flex-direction:column}
+.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.photo-tile .photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(47,47,47,.85) 0%,rgba(47,47,47,0) 60%)}
+.photo-tile .photo-cap{position:relative;margin-top:auto;padding:14px 14px 16px;font-family:var(--serif);font-size:13px;color:var(--platinum);line-height:1.3;z-index:1}
+
+/* ── Treatment tiles ── */
+.treatment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.treatment-tile{border-radius:4px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
+.treatment-tile-img{height:220px;position:relative;overflow:hidden}
+.treatment-tile-img img{width:100%;height:100%;object-fit:cover}
+.treatment-tile-label{padding:16px 18px;background:var(--white)}
+.treatment-tile-label .tl-num{font-family:var(--serif);font-size:22px;color:var(--charcoal);line-height:1}
+.treatment-tile-label .tl-name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--jet);margin-top:4px}
+.treatment-tile-label .tl-desc{font-size:12.5px;color:var(--charcoal);margin-top:6px;line-height:1.5}
+
+/* ── Ratio bar ── */
+.ratio-bar{display:flex;height:28px;border-radius:3px;overflow:hidden;width:100%}
+.ratio-seg{display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.08em;font-weight:700}
+
+/* ── App mockups (section 12) ── */
+.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;flex:1}
+.app-tile{border-radius:5px;overflow:hidden;border:1px solid var(--rule);display:flex;flex-direction:column}
+.app-tile-label{padding:12px 16px;border-top:1px solid var(--rule);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)}
+
+/* ── Social tiles ── */
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
+.social-tile{background:var(--jet);border-radius:5px;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:9/16;position:relative;padding:20px;color:var(--white)}
+.social-tile.light{background:var(--ghost);color:var(--jet);border:1px solid var(--rule)}
+
+/* ── Clear-space diagram ── */
+.clearspace-demo{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:40px;margin:0 auto}
+.clearspace-demo svg.dashed-box{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── Pattern background helper ── */
+.pattern-bg{position:absolute;pointer-events:none;z-index:0}
+
+/* ── Responsive ── */
+@media(max-width:1024px){
+  .layout{grid-template-columns:1fr}
+  .menu-trigger{display:flex}
+  main{padding-top:72px!important}
+  .nav{position:fixed;top:0;left:0;height:100dvh;width:280px;z-index:50;transform:translateX(-100%);transition:transform .28s;box-shadow:0 0 0 rgba(0,0,0,0)}
+  .nav.open{transform:translateX(0);box-shadow:0 0 50px rgba(0,0,0,.25)}
+  .nav-backdrop{display:block}
+  section.slide .pad{min-height:auto}
+}
+@media(max-width:768px){
+  main{padding:43px 16px 96px}
+  .twoCol,.twoColEven{grid-template-columns:1fr!important;gap:20px}
+  .threeCol{grid-template-columns:1fr!important;gap:14px}
+  .fourCol,.logo-grid{grid-template-columns:repeat(2,1fr)!important}
+  .swatches{grid-template-columns:repeat(3,1fr)!important}
+  .pairs{grid-template-columns:1fr!important}
+  .misuse{grid-template-columns:repeat(2,1fr)!important}
+  .photo-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .app-grid{grid-template-columns:1fr!important}
+  .social-grid{grid-template-columns:repeat(2,1fr)!important}
+  .h2{font-size:clamp(28px,6.5vw,40px)!important}
+}
+@media print{.menu-trigger,.nav-backdrop{display:none!important}}
+
+/* ── Endplate ── */
+.endplate{max-width:var(--max);margin:32px auto 0;padding:18px 4px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;color:var(--charcoal);font-size:11px;letter-spacing:.04em}
+.endplate em{font-family:var(--serif);font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- SVG SYMBOL DEFS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- 5x5 logo mark (icon) — jet black version, fill via currentColor -->
+  <symbol id="mark" viewBox="0 0 101 30.07">
+    <path d="M92.25,12.28h-17.17l1.54-3.31h-2.54c-1.23,0-2.46.11-3.67.32l-3.95,8.48h25.79c1.52,0,2.75,1.23,2.75,2.75s-1.23,2.75-2.75,2.75h-33.01s-3.61-7.72-3.61-7.72l-2.52-5.4-4.15-8.89-10.46.03H13.33s-7.69,16.49-7.69,16.49h25.79c1.52,0,2.75,1.23,2.75,2.75,0,.11,0,.22-.02.33,1.86-.27,3.68-.79,5.42-1.53-.58-3.98-4.01-7.05-8.15-7.05H14.27l2.57-5.5h21.69s6.95-.01,6.95-.01l4.21,9.03,2.06,4.42,4.01,8.6,5.35-.03h31.15c4.55,0,8.25-3.7,8.25-8.25s-3.7-8.25-8.25-8.25Z" fill="currentColor"/>
+    <path d="M39.28,21.8c-.16.06-.32.12-.48.17-.16.06-.33.11-.49.16-.19.06-.37.12-.56.17-.08.02-.16.04-.23.06-1.84.52-3.76.82-5.7.88-.03,0-.06,0-.09,0-.21,0-.43.02-.64.02h-8.97s-19.05,0-19.05,0L.5,28.77h30.94c.2,0,.4-.01.59-.03,6.67-.22,13.03-2.72,18.03-6.98l-2.43-5.21c-2.4,2.32-5.25,4.1-8.36,5.24Z" fill="currentColor"/>
+    <path d="M71.51,6.93h0c.85-.08,1.71-.14,2.57-.14h8.22s14.34,0,14.34,0l2.34-5.49h-24.91c-7.15,0-14,2.65-19.29,7.28l2.44,5.24c3.83-3.84,8.88-6.28,14.28-6.87Z" fill="currentColor"/>
+  </symbol>
+  <!-- 5x5 wordmark — FIVE×FIVE -->
+  <symbol id="wordmark" viewBox="0 0 101 8.83">
+    <polygon points=".5 8.04 2.52 8.04 3.86 5.14 8.78 5.14 9.46 3.68 4.54 3.68 5.21 2.24 10.13 2.24 10.8 .79 3.85 .79 .5 8.04" fill="currentColor"/>
+    <polygon points="12.71 8.04 14.75 8.04 17.98 .79 16.07 .79 12.71 8.04" fill="currentColor"/>
+    <polygon points="31.41 8.04 37.45 8.04 38.12 6.58 34.07 6.58 34.74 5.14 38.79 5.14 39.47 3.68 35.42 3.68 36.09 2.24 40.13 2.24 40.8 .79 34.77 .79 31.41 8.04" fill="currentColor"/>
+    <polygon points="23.73 6.4 24.85 .79 23.08 .79 21.48 8.04 22.43 8.04 23.41 8.04 24.71 8.04 29.79 .79 27.82 .79 23.73 6.4" fill="currentColor"/>
+    <polygon points="60.2 8.04 62.22 8.04 63.56 5.14 68.48 5.14 69.16 3.68 64.24 3.68 64.91 2.24 69.83 2.24 70.5 .79 63.55 .79 60.2 8.04" fill="currentColor"/>
+    <polygon points="72.41 8.04 74.44 8.04 77.68 .79 75.76 .79 72.41 8.04" fill="currentColor"/>
+    <polygon points="99.83 2.24 100.5 .79 94.47 .79 91.11 8.04 97.14 8.04 97.81 6.58 93.77 6.58 94.44 5.14 98.49 5.14 99.17 3.68 95.12 3.68 95.78 2.24 99.83 2.24" fill="currentColor"/>
+    <polygon points="83.43 6.4 84.55 .79 82.78 .79 81.18 8.04 82.13 8.04 83.1 8.04 84.41 8.04 89.48 .79 87.51 .79 83.43 6.4" fill="currentColor"/>
+    <polygon points="52.68 .79 50.81 2.83 49.87 .79 47.89 .79 49.49 4.27 46.03 8.04 46.13 8.04 48.44 8.04 50.29 5.99 51.23 8.04 53.22 8.04 51.6 4.54 54.97 .79 52.68 .79" fill="currentColor"/>
+  </symbol>
+</defs>
+</svg>
+
+<button class="menu-trigger" id="menuTrigger" aria-label="Open navigation" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="layout">
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<aside class="nav" id="mainNav">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 101 30.07" aria-label="5x5 mark"><use href="#mark" color="#2F2F2F"/></svg>
+    <div class="tagline">Brand Guidelines<br/>Aircraft Trading · v2.1</div>
+  </div>
+
+  <div class="label">Foundations</div>
+  <a class="item" href="#cover"><span class="num">00</span>Cover</a>
+  <a class="item" href="#essence"><span class="num">01</span>Brand essence</a>
+  <a class="item" href="#values"><span class="num">01b</span>Values</a>
+  <a class="item" href="#framework"><span class="num">01c</span>Framework</a>
+  <a class="item" href="#personality"><span class="num">01d</span>Personality</a>
+  <a class="item" href="#isnot"><span class="num">01e</span>Is / Is Not</a>
+  <a class="item" href="#voice"><span class="num">02</span>Voice &amp; tone</a>
+
+  <div class="label">Identity</div>
+  <a class="item" href="#logo"><span class="num">03</span>Logo system</a>
+  <a class="item" href="#clearspace"><span class="num">04</span>Clear space &amp; sizing</a>
+  <a class="item" href="#misuse"><span class="num">05</span>Misuse</a>
+  <a class="item" href="#color"><span class="num">06</span>Color palette</a>
+  <a class="item" href="#coloruse"><span class="num">07</span>Color in use</a>
+  <a class="item" href="#type"><span class="num">08</span>Typography</a>
+  <a class="item" href="#typeuse"><span class="num">09</span>Type in use</a>
+
+  <div class="label">Applications</div>
+  <a class="item" href="#photo"><span class="num">10</span>Photography</a>
+  <a class="item" href="#treatment"><span class="num">10b</span>Treatment recipe</a>
+  <a class="item" href="#signal"><span class="num">11</span>The brand pattern</a>
+  <a class="item" href="#applications"><span class="num">12</span>Applications</a>
+  <a class="item" href="#social"><span class="num">13</span>Social &amp; promo</a>
+
+  <div class="foot">
+    5x5 Aircraft Trading<br/>
+    Brand Guidelines · v2.1<br/>
+    May 2026
+  </div>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main>
+<header class="doc-head">
+  <div class="eyebrow">Brand Guidelines · Version 2.1 · Aircraft Trading</div>
+  <h1>5x5 — visual &amp; verbal system</h1>
+  <p>The complete reference for how 5x5 looks, sounds, and signals — grounded in clarity, built for precision.</p>
+</header>
+
+<!-- ══ 00 · COVER ══ -->
+<section class="slide dark" id="cover">
+  <div class="pad" style="display:grid;grid-template-columns:1.05fr 1fr;gap:0;padding:0;min-height:min(700px,calc((100vw - var(--nav-w) - 104px)*.5625))">
+    <!-- Left: hero -->
+    <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(36px,4vw,56px) clamp(36px,4vw,52px);z-index:1">
+      <img src="Assets/5x5 Images/_5x5 Treatment/5X5_image_53.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.35;z-index:0"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(47,47,47,.92) 55%,rgba(47,47,47,.55) 100%);z-index:0"></div>
+      <img src="Assets/Pattern1_overdarkbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-15%;right:-10%;width:65%;height:auto;opacity:.80;z-index:0;pointer-events:none"/>
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:auto">
+          <svg style="width:52px;height:auto;color:#DDDDDD" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+        </div>
+        <div style="margin-top:auto">
+          <div class="eyebrow" style="color:#7F7F7F;margin-bottom:20px">IADA Accredited · Aircraft Trading</div>
+          <h2 class="display h2" style="color:#FFFFFF;font-size:clamp(36px,4.8vw,62px);line-height:1.02;max-width:10ch">More signal.<br/>Less noise.</h2>
+          <p style="font-family:var(--serif);font-size:clamp(15px,1.6vw,18px);color:#DDDDDD;margin:20px 0 0;line-height:1.45;max-width:34ch">Bringing greater precision and clarity to every business aircraft transaction.</p>
+        </div>
+        <div style="margin-top:32px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7F7F7F;display:flex;gap:24px">
+          <span>Version 2.1</span><span>May 2026</span>
+        </div>
+      </div>
+    </div>
+    <!-- Right: pull quote -->
+    <div style="background:var(--ghost);border-left:1px solid var(--rule);display:flex;flex-direction:column;padding:clamp(36px,4vw,56px) clamp(36px,4vw,52px);position:relative">
+      <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-5.jpg" alt="Business traveller in jet cabin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.14;filter:grayscale(100%) contrast(1.0)"/>
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+        <div style="font-size:72px;line-height:.8;font-family:var(--serif);color:var(--steel);margin-bottom:10px">"</div>
+        <blockquote style="font-family:var(--serif);font-size:clamp(18px,2.2vw,26px);line-height:1.35;color:var(--jet);margin:0;flex:1">5x5 means signal strength five, clarity five — the best possible reception. It's not just a name; it's a standard we hold every transaction to.</blockquote>
+        <div style="margin-top:auto;padding-top:24px;border-top:1px solid var(--rule)">
+          <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal)">The 5x5 Standard</div>
+          <div style="font-family:var(--serif);font-size:15px;margin-top:4px;color:var(--jet)">Aircraft Trading · IADA Accredited Broker-Dealer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno" style="color:#3A3A3A">00</div>
+  <span class="anchor" id="cover-anchor" style="top:0"></span>
+</section>
+
+<!-- ══ 01 · BRAND ESSENCE ══ -->
+<section class="slide" id="essence">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">01</span>Brand Essence</div>
+    <div class="twoCol mt4">
+      <div>
+        <h2 class="display h2">We deliver clarity to the most complex transactions in business aviation.</h2>
+        <p class="lede" style="margin-top:18px">5x5 is an IADA-accredited broker-dealer that operates on a different wavelength. We combine industry-leading expertise with a data-centric approach, empowering clients to navigate aircraft transactions with confidence.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="info-card">
+          <div class="card-label">Positioning</div>
+          <div class="card-head">The data-powered, fiduciary-minded brokerage</div>
+          <div class="card-body">Not incentive-driven. Not inventory-focused. We exist exclusively to serve client interests — backed by rigorous analytics and unparalleled expertise.</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">The 5x5 Name</div>
+          <div class="card-head">Signal strength five. Clarity five.</div>
+          <div class="card-body">Military radio for the best possible signal — no static, no interference. Every transaction, every advisory, every data point. Perfect reception.</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">Brand Pillars</div>
+          <div class="card-head">Principal Engagement &middot; Analytical Insight &middot; Creative Resolution</div>
+          <div class="card-body">You work directly with principals. Our recommendations are data-substantiated. We solve what others avoid.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pageno">01</div>
+  </div>
+</section>
+
+<!-- ══ 01b · VALUES ══ -->
+<section class="slide" id="values">
+  <div class="pad" style="padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:min(640px,calc((100vw - var(--nav-w) - 104px)*.52))">
+    <!-- Left dark panel -->
+    <div style="background:var(--jet);padding:clamp(40px,4.5vw,64px) clamp(40px,4.5vw,60px);display:flex;flex-direction:column;position:relative;overflow:hidden">
+      <span class="anchor" id="values-anchor"></span>
+      <div class="eyebrow" style="color:var(--platinum)"><span class="n" style="color:var(--charcoal)">01b</span>Values</div>
+      <h2 class="display h3 mt4" style="color:var(--white)">Our Values</h2>
+      <p style="font-family:var(--sans);font-size:14px;color:var(--charcoal);line-height:1.65;margin-top:14px;max-width:36ch">Brand values convey what we as an organization stand for and live out in our actions and decisions.</p>
+      <div class="pageno" style="color:var(--rule-dark)">01b</div>
+    </div>
+    <!-- Right: photo crop from 5x5 treated image -->
+    <div style="position:relative;overflow:hidden">
+      <img src="Assets/5x5 Images/_5x5 Treatment/5X5_Challenger.jpg" alt="5x5 aircraft" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(100%) contrast(1.1)"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(47,47,47,.15),rgba(47,47,47,0))"></div>
+    </div>
+  </div>
+  <!-- Values row -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)">
+    <div style="padding:clamp(28px,3vw,40px) clamp(28px,3vw,40px);border-right:1px solid var(--rule)">
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);margin-bottom:14px">01</div>
+      <h3 style="font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:400;margin:0 0 14px;line-height:1.15">Fiduciary-Minded</h3>
+      <p style="font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--charcoal);margin:0">Driven by integrity, we craft solutions to our clients' needs, not a product portfolio. We are not incentive, bonus or product focused; we are results-focused.</p>
+    </div>
+    <div style="padding:clamp(28px,3vw,40px) clamp(28px,3vw,40px);border-right:1px solid var(--rule)">
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);margin-bottom:14px">02</div>
+      <h3 style="font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:400;margin:0 0 14px;line-height:1.15">Holistic Perspective</h3>
+      <p style="font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--charcoal);margin:0">When you work with one of us, you work with all of us. Our strength lies in our collective, multi-dimensional expertise and our collaboration leads to holistically sound solutions.</p>
+    </div>
+    <div style="padding:clamp(28px,3vw,40px) clamp(28px,3vw,40px)">
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);margin-bottom:14px">03</div>
+      <h3 style="font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:400;margin:0 0 14px;line-height:1.15">Challenge</h3>
+      <p style="font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--charcoal);margin:0">We embrace every challenge, complex or simple, by asking tough questions of our clients, the industry, and ourselves — proving time and again that we are the team equipped to unravel any obstacle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 01c · FRAMEWORK ══ -->
+<section class="slide dark" id="framework">
+  <div class="pad" style="position:relative;overflow:hidden">
+    <span class="anchor" id="framework-anchor"></span>
+    <img src="Assets/Pattern1_overdarkbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-25%;right:-8%;width:55%;height:auto;opacity:.65;pointer-events:none;z-index:0"/>
+    <div style="position:relative;z-index:1">
+      <div class="eyebrow"><span class="n" style="color:var(--charcoal)">01c</span>Framework</div>
+      <!-- Value prop -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding-bottom:clamp(28px,3.5vw,44px);margin-bottom:clamp(28px,3.5vw,44px)">
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:18px">Value Proposition</div>
+        <h2 class="display h2" style="color:var(--white);max-width:22ch;line-height:1.05">We deliver a holistic perspective to guide every type of aircraft-related decision, bringing creativity and clarity to complex transactions.</h2>
+      </div>
+      <!-- Three pillars -->
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:0;border-bottom:1px solid var(--rule-dark);padding-bottom:clamp(24px,3vw,36px);margin-bottom:clamp(24px,3vw,36px)">
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);padding-top:4px">Brand Pillars</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,36px)">
+          <div>
+            <h3 style="font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);font-weight:400;color:var(--white);margin:0 0 16px;line-height:1.2">Principal Engagement</h3>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>You work directly with our principals, who collaborate in each deal, leveraging collective knowledge to solve your aviation challenges</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Keen understanding of transactional nuances across many markets and all aviation ownership models</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>IADA accredited and broker certified team</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);font-weight:400;color:var(--white);margin:0 0 16px;line-height:1.2">Analytical Insight</h3>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Prioritized investment in our analytics team and platform to create a sustainable advantage</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Employing rigorous analytics to identify and validate options</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Holistic scenario analysis including foresight into operational ownership implications</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);font-weight:400;color:var(--white);margin:0 0 16px;line-height:1.2">Creative Resolution</h3>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Solving business problems with inventive thinking</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>A relentless spirit of challenging ourselves to better the experience and solutions we deliver</li>
+              <li style="font-size:12.5px;color:var(--charcoal);line-height:1.55;padding-left:14px;position:relative"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--charcoal);border-radius:50%;display:block"></span>Investment in new tools to strengthen and accelerate decision-making</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Customer benefits row -->
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:0">
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);padding-top:4px">Customer Benefit</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,36px)">
+          <p style="font-size:13px;color:var(--platinum);line-height:1.6;margin:0">The wisdom that comes from direct access to the most innovative minds in business aviation — regardless of deal size.</p>
+          <p style="font-size:13px;color:var(--platinum);line-height:1.6;margin:0">The assurance that our recommendations are substantiated and critically evaluated from an owner's point of view.</p>
+          <p style="font-size:13px;color:var(--platinum);line-height:1.6;margin:0">The freedom that comes from knowing 5x5 is capable of meeting your most difficult challenges.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pageno" style="color:var(--rule-dark)">01c</div>
+  </div>
+</section>
+
+<!-- ══ 01d · PERSONALITY ══ -->
+<section class="slide dark" id="personality">
+  <div class="pad" style="padding:0;display:flex;flex-direction:column">
+    <span class="anchor" id="personality-anchor"></span>
+    <!-- Top: Mystique hero -->
+    <div style="position:relative;overflow:hidden;padding:clamp(40px,4.5vw,64px) clamp(40px,4.5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,48px);align-items:start;border-bottom:1px solid var(--rule-dark)">
+      <img src="Assets/Pattern1_overdarkbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-10%;left:10%;width:90%;height:auto;opacity:.65;pointer-events:none;z-index:0"/>
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow"><span class="n" style="color:var(--charcoal)">01d</span>Personality</div>
+        <h2 class="display h3 mt4" style="color:var(--white)">Our Personality</h2>
+        <p style="font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.65;margin-top:12px;max-width:36ch">A brand personality includes attributes or human characteristics that make up company identity.</p>
+        <!-- Huge display type -->
+        <div style="font-family:var(--serif);font-size:clamp(64px,9vw,110px);color:rgba(221,221,221,.12);line-height:.9;margin-top:clamp(20px,2.5vw,32px);letter-spacing:-.02em;pointer-events:none;user-select:none">Myst<br/>ique</div>
+      </div>
+      <div style="position:relative;z-index:1;padding-top:clamp(20px,3vw,40px)">
+        <p style="font-family:var(--sans);font-size:14px;color:var(--charcoal);line-height:1.7">Mystique personalities fascinate others with their unusual ability to filter what they communicate. They thoughtfully edit their ideas and opinions, selectively choosing what to reveal and share. Because they don't over communicate, they avoid sending distracting signals, making each detail more influential. As a result, such personalities create a sense of awe and expectation, pulling you to the edge of your seat to see what they'll do next.</p>
+      </div>
+    </div>
+    <!-- Bottom: personality traits table -->
+    <div style="padding:clamp(28px,3vw,44px) clamp(40px,4.5vw,60px);display:grid;grid-template-columns:280px 1fr;gap:0">
+      <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);padding-top:4px">How You See Us</div>
+      <div>
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:0">How We Act</div>
+        <div style="border-top:1px dashed var(--rule-dark);margin-top:12px"></div>
+      </div>
+    </div>
+    <div style="padding:0 clamp(40px,4.5vw,60px) clamp(28px,3vw,44px)">
+      <table style="width:100%;border-collapse:collapse">
+        <tbody>
+          <tr style="border-bottom:1px dashed var(--rule-dark)">
+            <td style="padding:16px 0;width:280px;font-family:var(--serif);font-size:clamp(16px,1.9vw,22px);color:var(--white);vertical-align:middle">Innovative</td>
+            <td style="padding:16px 0 16px 20px;font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.6;vertical-align:middle">An industry disrupter, exuding the quiet confidence of a team who's walked the walk</td>
+          </tr>
+          <tr style="border-bottom:1px dashed var(--rule-dark)">
+            <td style="padding:16px 0;font-family:var(--serif);font-size:clamp(16px,1.9vw,22px);color:var(--white);vertical-align:middle">Down to earth</td>
+            <td style="padding:16px 0 16px 20px;font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.6;vertical-align:middle">Realistic and unpretentious, easy to work with</td>
+          </tr>
+          <tr style="border-bottom:1px dashed var(--rule-dark)">
+            <td style="padding:16px 0;font-family:var(--serif);font-size:clamp(16px,1.9vw,22px);color:var(--white);vertical-align:middle">Direct</td>
+            <td style="padding:16px 0 16px 20px;font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.6;vertical-align:middle">Clear &amp; transparent, not over communicating or sending distracting signals</td>
+          </tr>
+          <tr style="border-bottom:1px dashed var(--rule-dark)">
+            <td style="padding:16px 0;font-family:var(--serif);font-size:clamp(16px,1.9vw,22px);color:var(--white);vertical-align:middle">Unflinching</td>
+            <td style="padding:16px 0 16px 20px;font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.6;vertical-align:middle">Inspired by challenges, remaining steadfast in the face of adversity</td>
+          </tr>
+          <tr>
+            <td style="padding:16px 0;font-family:var(--serif);font-size:clamp(16px,1.9vw,22px);color:var(--white);vertical-align:middle">Adaptive</td>
+            <td style="padding:16px 0 16px 20px;font-family:var(--sans);font-size:13.5px;color:var(--charcoal);line-height:1.6;vertical-align:middle">Flexibly nimble in our approach and ability to unleash insights from data</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pageno" style="color:var(--rule-dark)">01d</div>
+  </div>
+</section>
+
+<!-- ══ 01b · IS / IS NOT ══ -->
+<section class="slide" id="isnot">
+  <div class="pad short" style="padding:0;min-height:min(560px,calc((100vw - var(--nav-w) - 104px)*.44))">
+    <span class="anchor" id="isnot-anchor"></span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;height:100%;min-height:inherit">
+
+      <!-- LEFT: 5x5 IS — Jet Black -->
+      <div style="background:var(--jet);padding:clamp(36px,4vw,56px) clamp(36px,4vw,52px);display:flex;flex-direction:column;position:relative;overflow:hidden">
+        <img src="Assets/Pattern1_overdarkbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-20%;right:-20%;width:80%;height:auto;opacity:.55;pointer-events:none"/>
+        <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+          <div style="font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--charcoal);margin-bottom:clamp(28px,4vw,48px)">5X5 IS</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;flex:1">
+            <li style="padding:16px 0;border-bottom:1px solid var(--rule-dark);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Surrounded by talent more superior than any individual</li>
+            <li style="padding:16px 0;border-bottom:1px solid var(--rule-dark);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Always performing in the biggest moments</li>
+            <li style="padding:16px 0;border-bottom:1px solid var(--rule-dark);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Available and depended upon daily</li>
+            <li style="padding:16px 0;border-bottom:1px solid var(--rule-dark);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Committed to a high code of conduct</li>
+            <li style="padding:16px 0;border-bottom:1px solid var(--rule-dark);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Humble in our performance</li>
+            <li style="padding:16px 0;font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--white);line-height:1.3">Learning from adversity</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: 5x5 IS NOT — Ghost/Platinum -->
+      <div style="background:var(--ghost);border-left:1px solid var(--rule);padding:clamp(36px,4vw,56px) clamp(36px,4vw,52px);display:flex;flex-direction:column">
+        <div style="font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--charcoal);margin-bottom:clamp(28px,4vw,48px);text-align:right">5X5 IS NOT</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;flex:1">
+          <li style="padding:16px 0;border-bottom:1px dashed var(--steel);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Talent disproportionately weighted at the top</li>
+          <li style="padding:16px 0;border-bottom:1px dashed var(--steel);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Inconsistent in the clutch</li>
+          <li style="padding:16px 0;border-bottom:1px dashed var(--steel);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Unreliable and absent from the game</li>
+          <li style="padding:16px 0;border-bottom:1px dashed var(--steel);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Purely sales-driven</li>
+          <li style="padding:16px 0;border-bottom:1px dashed var(--steel);font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Flashy, overly enthusiastic</li>
+          <li style="padding:16px 0;font-family:var(--serif);font-size:clamp(15px,1.7vw,20px);color:var(--jet);line-height:1.3;text-align:right">Absent of self-correction</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="pageno" style="color:var(--charcoal)">01b</div>
+  </div>
+</section>
+
+<!-- ══ 02 · VOICE & TONE ══ -->
+<section class="slide" id="voice">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">02</span>Voice &amp; Tone</div>
+    <h2 class="display h3 mt4">Precise. Direct. Never clinical.</h2>
+    <p class="lede" style="margin-top:12px;margin-bottom:28px">5x5 sounds like the most trusted person in the room — someone who has done this a thousand times and tells you exactly what they see. The voice is confident without arrogance, expert without jargon.</p>
+    <div class="pairs">
+      <div class="pair-card do">
+        <span class="pair-tag">Do</span>
+        <div class="pair-quote">"Rooted in experience. Fueled by data."</div>
+        <div class="pair-why">Short. Declarative. The rhythm carries authority without explaining itself. Trust is assumed, not argued.</div>
+      </div>
+      <div class="pair-card dont">
+        <span class="pair-tag">Don't</span>
+        <div class="pair-quote">"We leverage best-in-class synergies to optimize your aviation portfolio."</div>
+        <div class="pair-why">Consultant-speak. Every word is defensible and none of them mean anything. This is what 5x5 exists to replace.</div>
+      </div>
+      <div class="pair-card do">
+        <span class="pair-tag">Do</span>
+        <div class="pair-quote">"The market is moving. We'll tell you exactly where."</div>
+        <div class="pair-why">Specific, confident, useful. 5x5 doesn't hedge — it orients. Clients need a signal, not a disclaimer.</div>
+      </div>
+      <div class="pair-card dont">
+        <span class="pair-tag">Don't</span>
+        <div class="pair-quote">"In today's dynamic marketplace, opportunities abound for the discerning aviation buyer."</div>
+        <div class="pair-why">Filler inflated to sound substantive. 5x5 never trades in vagueness dressed as wisdom.</div>
+      </div>
+      <div class="pair-card do">
+        <span class="pair-tag">Do</span>
+        <div class="pair-quote">"When you work with one of us, you work with all of us."</div>
+        <div class="pair-why">Human, specific, differentiated. It explains a structural advantage in plain language that a client actually remembers.</div>
+      </div>
+      <div class="pair-card dont">
+        <span class="pair-tag">Don't</span>
+        <div class="pair-quote">"Our dedicated team of industry-leading experts is committed to your success."</div>
+        <div class="pair-why">Every brokerage says this. It's not wrong — it's invisible. Generic commitment language is noise, not signal.</div>
+      </div>
+      <div class="pair-card do">
+        <span class="pair-tag">Do</span>
+        <div class="pair-quote">"Our advice is honest, objective, and always in your best interest — regardless of deal size."</div>
+        <div class="pair-why">Stakes the brand on a specific behavioral claim. The "regardless of deal size" is the signal — it tells clients what 5x5 won't do.</div>
+      </div>
+      <div class="pair-card dont">
+        <span class="pair-tag">Don't</span>
+        <div class="pair-quote">"We're passionate about aviation and passionate about your goals!"</div>
+        <div class="pair-why">Enthusiasm without evidence is noise. 5x5's passion is demonstrated, not declared — through data, track record, and results.</div>
+      </div>
+    </div>
+    <div class="pageno">02</div>
+  </div>
+</section>
+
+<!-- ══ 03 · LOGO SYSTEM ══ -->
+<section class="slide" id="logo">
+  <div class="pad short">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">03</span>Logo System</div>
+    <h2 class="display h3 mt4">The mark. The wordmark. Four configurations.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">The 5x5 logo system consists of two assets — the icon mark and the FIVE×FIVE wordmark — each available in Jet Black on light and Platinum on dark. Use them at the sizes and contexts specified below.</p>
+    <div class="logo-grid">
+      <div class="logo-stage">
+        <div class="logo-stage-inner on-white">
+          <svg style="width:80px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+        </div>
+        <div class="logo-stage-label">Mark · Jet Black</div>
+      </div>
+      <div class="logo-stage">
+        <div class="logo-stage-inner on-jet">
+          <svg style="width:80px;height:auto;color:#DDDDDD" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+        </div>
+        <div class="logo-stage-label">Mark · Platinum</div>
+      </div>
+      <div class="logo-stage">
+        <div class="logo-stage-inner on-white">
+          <svg style="width:120px;height:auto;color:#2F2F2F" viewBox="0 0 101 8.83"><use href="#wordmark"/></svg>
+        </div>
+        <div class="logo-stage-label">Wordmark · Jet Black</div>
+      </div>
+      <div class="logo-stage">
+        <div class="logo-stage-inner on-jet">
+          <svg style="width:120px;height:auto;color:#DDDDDD" viewBox="0 0 101 8.83"><use href="#wordmark"/></svg>
+        </div>
+        <div class="logo-stage-label">Wordmark · Platinum</div>
+      </div>
+    </div>
+    <div class="mt4 twoCol" style="margin-top:24px">
+      <div class="info-card">
+        <div class="card-label">When to use the mark</div>
+        <div class="card-body">App icons, social avatars, favicons, embroidery, and contexts where the full wordmark would be too small or too wide. Minimum size: 24px tall on screen, 8mm in print.</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">When to use the wordmark</div>
+        <div class="card-body">Primary brand identification in decks, documents, and marketing. Use the wordmark wherever horizontal space allows and brand recognition needs to be established.</div>
+      </div>
+    </div>
+    <div class="pageno">03</div>
+  </div>
+</section>
+
+<!-- ══ 04 · CLEAR SPACE ══ -->
+<section class="slide dark" id="clearspace" style="background:#363636;border-color:#363636">
+  <span class="anchor"></span>
+  <!-- Full-bleed clearspace diagram — mirrors the brand PDF slide -->
+  <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"
+       style="width:100%;height:auto;display:block"
+       role="img" aria-label="Clear space diagram: 3X minimum clearance on all four sides of the 5x5 mark"
+       preserveAspectRatio="xMidYMid meet">
+
+    <!-- Background -->
+    <rect width="960" height="540" fill="#363636"/>
+
+    <!--
+      ── Grid Mathematics ─────────────────────────────────────────────────
+      Logo mark: scale=1.98 → 200px wide × 59.5px tall (X unit)
+      Centered at (480, 270): logoLeft=380, logoRight=580, logoTop=240, logoBottom=300
+      3X clearspace = 3 × 60 = 180px
+      Grid outer bounds: left=200, right=760, top=60, bottom=480
+      ─────────────────────────────────────────────────────────────────────
+    -->
+
+    <!-- ── DOTTED GRID LINES — full bleed ── -->
+    <!-- Horizontal lines -->
+    <line x1="0"   y1="60"  x2="960" y2="60"  stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="0"   y1="240" x2="960" y2="240" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="0"   y1="300" x2="960" y2="300" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="0"   y1="480" x2="960" y2="480" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <!-- Vertical lines -->
+    <line x1="200" y1="44"  x2="200" y2="540" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="380" y1="44"  x2="380" y2="540" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="580" y1="44"  x2="580" y2="540" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+    <line x1="760" y1="44"  x2="760" y2="540" stroke="#4A4A4A" stroke-width="0.7" stroke-dasharray="4,6"/>
+
+    <!-- ── SLIDE HEADER ── -->
+    <!-- Rule -->
+    <line x1="32" y1="40" x2="928" y2="40" stroke="#4A4A4A" stroke-width="0.75"/>
+    <!-- Text labels -->
+    <text x="32"  y="29" font-family="Aeonik, DM Sans, sans-serif" font-size="7.5" letter-spacing="2.5" fill="#666666">BRAND GUIDELINES</text>
+    <text x="480" y="29" font-family="Aeonik, DM Sans, sans-serif" font-size="7.5" letter-spacing="2.5" fill="#666666" text-anchor="middle">LOGO / CLEARSPACE</text>
+    <text x="928" y="29" font-family="Aeonik, DM Sans, sans-serif" font-size="7.5" letter-spacing="0"   fill="#666666" text-anchor="end">04</text>
+
+    <!-- ── 5×5 MARK — centered ── -->
+    <!-- Symbol viewBox 0 0 101 30.07 | scale=1.98 → 200×59.5px | translate to logoLeft=380, logoTop=240 -->
+    <g transform="translate(380,240.3) scale(1.98,1.98)" color="#FFFFFF">
+      <use href="#mark"/>
+    </g>
+
+    <!-- ── 3X CLEARSPACE LABELS ── -->
+    <!-- Each label sits in the center of its clearspace quadrant -->
+
+    <!-- Upper-left quadrant  (x: 200–380, y:  60–240), center (290,150) -->
+    <text x="290" y="156" font-family="Aeonik, DM Sans, sans-serif" font-size="13" letter-spacing="2" fill="#666666" text-anchor="middle">3X</text>
+
+    <!-- Upper-right quadrant (x: 580–760, y:  60–240), center (670,150) -->
+    <text x="670" y="156" font-family="Aeonik, DM Sans, sans-serif" font-size="13" letter-spacing="2" fill="#666666" text-anchor="middle">3X</text>
+
+    <!-- Lower-left quadrant  (x: 200–380, y: 300–480), center (290,390) -->
+    <text x="290" y="396" font-family="Aeonik, DM Sans, sans-serif" font-size="13" letter-spacing="2" fill="#666666" text-anchor="middle">3X</text>
+
+    <!-- Lower-right quadrant (x: 580–760, y: 300–480), center (670,390) -->
+    <text x="670" y="396" font-family="Aeonik, DM Sans, sans-serif" font-size="13" letter-spacing="2" fill="#666666" text-anchor="middle">3X</text>
+
+    <!-- ── X HEIGHT INDICATOR — far left, brackets logo height ── -->
+    <!-- Vertical bracket at x=148, spanning logoTop=240 to logoBottom=300 -->
+    <line x1="148" y1="240" x2="148" y2="300" stroke="#666666" stroke-width="0.9"/>
+    <line x1="141" y1="240" x2="155" y2="240" stroke="#666666" stroke-width="0.9"/>
+    <line x1="141" y1="300" x2="155" y2="300" stroke="#666666" stroke-width="0.9"/>
+    <text x="125" y="275" font-family="Georgia, PP Writer, serif" font-size="14" fill="#888888" text-anchor="middle">X</text>
+
+    <!-- ── CLEAR SPACE DESCRIPTION — bottom right ── -->
+    <text x="795" y="449" font-family="Aeonik, DM Sans, sans-serif" font-size="8" letter-spacing="2.8" fill="#AAAAAA">CLEAR SPACE</text>
+    <text font-family="Aeonik, DM Sans, sans-serif" font-size="8.5" fill="#555555" line-height="1.55">
+      <tspan x="795" y="465">The mark consists of five evenly spaced</tspan>
+      <tspan x="795" dy="13">rows. Ensure a minimum clear space of</tspan>
+      <tspan x="795" dy="13">three of these rows (3X) on all four sides</tspan>
+      <tspan x="795" dy="13">when incorporating the logo in any design.</tspan>
+    </text>
+
+  </svg>
+
+  <!-- Sizing specs below the diagram -->
+  <div class="pad" style="padding-top:28px;padding-bottom:40px;background:#363636">
+    <div class="threeCol">
+      <div class="info-card" style="background:#2E2E2E;border-color:#2E2E2E">
+        <div class="card-label">Digital minimum</div>
+        <div class="card-head" style="color:var(--platinum)">24px tall · 80px wide</div>
+        <div class="card-body" style="color:var(--charcoal)">Below this size the inner detail of the mark becomes indistinct. Use the mark alone (not wordmark) below 48px wide.</div>
+      </div>
+      <div class="info-card" style="background:#2E2E2E;border-color:#2E2E2E">
+        <div class="card-label">Print minimum</div>
+        <div class="card-head" style="color:var(--platinum)">8mm tall · 26mm wide</div>
+        <div class="card-body" style="color:var(--charcoal)">Business cards and small applications. Platinum on Jet Black holds better at small sizes than Jet Black on white.</div>
+      </div>
+      <div class="info-card" style="background:#2E2E2E;border-color:#2E2E2E">
+        <div class="card-label">Always</div>
+        <ul class="clean dark" style="margin-top:4px">
+          <li>Maintain 3X clear space on all four sides</li>
+          <li>Scale proportionally — never stretch or compress</li>
+          <li>Use only the two approved colorways</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno" style="color:#4A4A4A">04</div>
+</section>
+
+<!-- ══ 05 · MISUSE ══ -->
+<section class="slide ghost" id="misuse">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">05</span>Misuse</div>
+    <h2 class="display h3 mt4">Things not to do with the mark.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">The 5x5 mark is precise. Any distortion breaks the signal it carries.</p>
+    <div class="misuse">
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Rotate</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto;color:#2F2F2F;transform:rotate(-18deg)" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">The mark is directional — rotation destroys the flow logic built into the letterforms.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Stretch</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto;color:#2F2F2F;transform:scaleX(.55)" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">The mark's proportions encode its visual identity. Horizontal or vertical scaling destroys both.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Recolor</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto;color:#1E6BB8" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">Only Jet Black and Platinum are approved. Any other color breaks the brand's monochromatic system.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Add Effects</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto;color:#2F2F2F;filter:drop-shadow(4px 4px 8px rgba(0,0,0,.5))" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">No drop shadows, glows, embosses, or filters. The mark is signal — effects are noise.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Use Charcoal</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto;color:#7F7F7F" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">Charcoal is for text hierarchy, not for the mark. It lacks the contrast authority the mark requires.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Place on Off-Brand Backgrounds</div>
+        <div class="misuse-mark-wrap" style="background:#1A3C5E;border-radius:4px;padding:12px"><svg style="width:80px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">Navy, deep green, warm tones — none are approved brand surfaces. Stick to Jet Black, Platinum, White, and Ghost.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Outline</div>
+        <div class="misuse-mark-wrap"><svg style="width:80px;height:auto" viewBox="0 0 101 30.07">
+          <use href="#mark" color="transparent" style="stroke:#2F2F2F;stroke-width:1.5px"/>
+        </svg></div>
+        <div class="misuse-cap">The mark is a solid form. Outline or stroke versions alter its weight and are not approved for any use.</div>
+      </div>
+      <div class="misuse-tile">
+        <div class="dont-label">✕ Don't Crowd</div>
+        <div class="misuse-mark-wrap" style="border:1px solid #2F2F2F;padding:4px;border-radius:2px"><svg style="width:78px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        <div class="misuse-cap">Containment boxes, badges, and tight frames violate clear-space rules and diminish the mark's authority.</div>
+      </div>
+    </div>
+    <div class="pageno">05</div>
+  </div>
+</section>
+
+<!-- ══ 06 · COLOR PALETTE ══ -->
+<section class="slide dark" id="color">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">06</span>Color Palette</div>
+    <h2 class="display h3 mt4">Monochromatic, by design.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">5x5 operates at altitude — where the signal is clean and there is no interference. The palette is intentionally stripped of color. Jet and Platinum carry all the meaning. Ghost and Charcoal do the infrastructure work. There is no pop color. Clarity is the accent.</p>
+    <div class="swatches">
+      <div class="swatch" style="border-color:#3A3A3A">
+        <div class="swatch-color" style="background:#2F2F2F;min-height:180px;position:relative">
+          <div style="position:absolute;bottom:12px;left:12px"><svg style="width:36px;height:auto;color:#DDDDDD;opacity:.5" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        </div>
+        <div class="swatch-info" style="background:#2F2F2F;border-top:1px solid #3A3A3A">
+          <div class="swatch-role" style="color:#7F7F7F">Surface · primary dark</div>
+          <div class="swatch-name" style="color:#DDDDDD">Jet Black</div>
+          <div class="swatch-hex" style="color:#7F7F7F">#2F2F2F</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#DDDDDD;min-height:180px;position:relative">
+          <div style="position:absolute;bottom:12px;left:12px"><svg style="width:36px;height:auto;color:#2F2F2F;opacity:.3" viewBox="0 0 101 30.07"><use href="#mark"/></svg></div>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-role">Surface · primary light</div>
+          <div class="swatch-name">Platinum</div>
+          <div class="swatch-hex">#DDDDDD</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7F7F7F;min-height:180px"></div>
+        <div class="swatch-info">
+          <div class="swatch-role">Text · muted / mid-tone</div>
+          <div class="swatch-name">Charcoal</div>
+          <div class="swatch-hex">#7F7F7F</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFFFF;min-height:180px;border-bottom:1px solid #E8E8E8"></div>
+        <div class="swatch-info">
+          <div class="swatch-role">Surface · clean / body</div>
+          <div class="swatch-name">White</div>
+          <div class="swatch-hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F4F4F4;min-height:180px;border-bottom:1px solid #E8E8E8"></div>
+        <div class="swatch-info">
+          <div class="swatch-role">Surface · subtle / cards</div>
+          <div class="swatch-name">Ghost</div>
+          <div class="swatch-hex">#F4F4F4</div>
+        </div>
+      </div>
+    </div>
+    <div class="pageno" style="color:#3A3A3A">06</div>
+  </div>
+</section>
+
+<!-- ══ 07 · COLOR IN USE ══ -->
+<section class="slide" id="coloruse">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">07</span>Color in Use</div>
+    <h2 class="display h3 mt4">Ratios, pairings, and the rules.</h2>
+    <div class="twoCol mt4">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin-bottom:10px">Editorial / Pitch Default</div>
+          <div class="ratio-bar">
+            <div class="ratio-seg" style="background:#2F2F2F;color:#DDDDDD;width:65%">65%</div>
+            <div class="ratio-seg" style="background:#DDDDDD;color:#2F2F2F;width:20%">20%</div>
+            <div class="ratio-seg" style="background:#FFFFFF;color:#7F7F7F;width:10%;border-top:1px solid #E8E8E8;border-bottom:1px solid #E8E8E8">10%</div>
+            <div class="ratio-seg" style="background:#F4F4F4;color:#7F7F7F;width:5%;border-top:1px solid #E8E8E8;border-bottom:1px solid #E8E8E8">5%</div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:8px;font-size:11px;color:var(--charcoal)">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#2F2F2F;display:inline-block;border-radius:1px"></span>Jet</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#DDDDDD;border:1px solid #ccc;display:inline-block;border-radius:1px"></span>Platinum</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#FFFFFF;border:1px solid #ccc;display:inline-block;border-radius:1px"></span>White</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#F4F4F4;border:1px solid #ccc;display:inline-block;border-radius:1px"></span>Ghost</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin-bottom:10px">Documents / Light Interface</div>
+          <div class="ratio-bar">
+            <div class="ratio-seg" style="background:#FFFFFF;color:#7F7F7F;width:55%;border:1px solid #E8E8E8">55%</div>
+            <div class="ratio-seg" style="background:#F4F4F4;color:#7F7F7F;width:25%;border-top:1px solid #E8E8E8;border-bottom:1px solid #E8E8E8">25%</div>
+            <div class="ratio-seg" style="background:#2F2F2F;color:#DDDDDD;width:15%">15%</div>
+            <div class="ratio-seg" style="background:#DDDDDD;color:#2F2F2F;width:5%">5%</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">The Platinum Rule</div>
+          <div class="card-body">Platinum is not a neutral — it is a signal. Use it sparingly, as a counterpoint to Jet Black. Never as a primary background in light-mode documents. Never as body text. Platinum is the reversed-logo color and the highlight tone in photography.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="info-card">
+          <div class="card-label">Approved Pairings</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+            <div style="background:#2F2F2F;border-radius:3px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:#DDDDDD;letter-spacing:.04em">Jet / Platinum</span>
+              <span style="font-size:10px;color:#7F7F7F">✓</span>
+            </div>
+            <div style="background:#2F2F2F;border-radius:3px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:#FFFFFF;letter-spacing:.04em">Jet / White</span>
+              <span style="font-size:10px;color:#7F7F7F">✓</span>
+            </div>
+            <div style="background:#FFFFFF;border:1px solid #E8E8E8;border-radius:3px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:#2F2F2F;letter-spacing:.04em">White / Jet</span>
+              <span style="font-size:10px;color:#7F7F7F">✓</span>
+            </div>
+            <div style="background:#F4F4F4;border:1px solid #E8E8E8;border-radius:3px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;color:#2F2F2F;letter-spacing:.04em">Ghost / Jet</span>
+              <span style="font-size:10px;color:#7F7F7F">✓</span>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">Accessibility</div>
+          <ul class="clean" style="margin-top:4px">
+            <li>Jet Black on White: 15.3:1 — AAA ✓</li>
+            <li>Jet Black on Ghost: 12.6:1 — AAA ✓</li>
+            <li>Platinum on Jet Black: 5.4:1 — AA ✓ (large text)</li>
+            <li>Charcoal on White: 4.6:1 — AA ✓ (large text only)</li>
+            <li>Never use Charcoal as body text on Ghost</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pageno">07</div>
+  </div>
+</section>
+
+<!-- ══ 08 · TYPOGRAPHY ══ -->
+<section class="slide dark" id="type">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">08</span>Typography</div>
+    <h2 class="display h3 mt4" style="color:var(--white)">PP Writer for feeling.<br/>Aeonik for function.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:32px">Two typefaces. One pair. PP Writer carries editorial warmth — the voice of a seasoned expert speaking plainly. Aeonik handles data, labels, and structure with geometric precision. The scale below is drawn directly from the live website.</p>
+
+    <!-- Type scale — full width specimen -->
+    <div style="border-top:1px solid var(--rule-dark);margin-bottom:32px">
+
+      <!-- Display -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding:20px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Display</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">PP Writer · 500<br/>100px / −1px tracking<br/>110px line-height</div>
+        </div>
+        <div style="font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.5vw,72px);line-height:1.05;letter-spacing:-.01em;color:var(--white)">Aircraft Trading.</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Hero headlines, document covers, campaign lockups. Never break across multiple lines for display use.</div>
+      </div>
+
+      <!-- Section Heading -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding:18px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Section Heading</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">PP Writer · 400<br/>62px / −1px tracking<br/>68px line-height</div>
+        </div>
+        <div style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.8vw,48px);line-height:1.08;letter-spacing:-.012em;color:var(--white)">More signal.<br/>Less noise.</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Primary section heads on interior pages, pitch deck H2s, landing page sub-headers.</div>
+      </div>
+
+      <!-- Subheading -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding:16px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Subheading</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">PP Writer · 400<br/>30px / normal tracking<br/>30px line-height</div>
+        </div>
+        <div style="font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1.1;color:var(--white)">Brokerage &amp; Acquisition</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Service category labels, card titles, listing headers, sidebar heads.</div>
+      </div>
+
+      <!-- Body Large -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding:14px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Body Large</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">Aeonik · 400<br/>18px / +0.5px tracking<br/>27px line-height</div>
+        </div>
+        <div style="font-family:var(--sans);font-weight:400;font-size:18px;letter-spacing:.03em;line-height:1.5;color:var(--platinum)">5x5 is an IADA-accredited broker dealer that operates on a different wavelength. We combine industry-leading proficiency and innovative thinking with a data-centric approach.</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Opening paragraphs, hero body copy, key value propositions.</div>
+      </div>
+
+      <!-- Body -->
+      <div style="border-bottom:1px solid var(--rule-dark);padding:14px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Body</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">Aeonik · 400<br/>16px / +0.25px tracking<br/>24px line-height</div>
+        </div>
+        <div style="font-family:var(--sans);font-weight:400;font-size:16px;letter-spacing:.015em;line-height:1.5;color:var(--platinum)">Our advice is honest, objective, and always in your best interest — regardless of deal size. You work directly with principals who have closed hundreds of transactions.</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Standard body copy, article text, bullet lists, card descriptions.</div>
+      </div>
+
+      <!-- Eyebrow/Label -->
+      <div style="padding:14px 0;display:grid;grid-template-columns:160px 1fr 180px;gap:24px;align-items:baseline">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal)">Eyebrow / Label</div>
+          <div style="font-size:11px;color:var(--charcoal);margin-top:4px">Aeonik · 700<br/>14px / +3.5px tracking<br/>All caps</div>
+        </div>
+        <div style="font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:var(--charcoal)">ABOUT 5X5</div>
+        <div style="font-size:11px;color:var(--charcoal);line-height:1.6">Section labels, card categories, nav links, form labels, data field headers. Never use for body copy.</div>
+      </div>
+    </div>
+
+    <!-- Font callouts -->
+    <div class="twoColEven">
+      <div class="info-card">
+        <div class="card-label">PP Writer Book</div>
+        <div class="card-head" style="font-size:26px;line-height:1.1;color:var(--white)">For feeling.</div>
+        <div class="card-body">Display through Subheading only — never for body, labels, or data. Book (400) is the default weight; Medium (500) for display-scale lockups. Italic is the one-word emphasis device per headline: the pivot, not the decoration.</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Aeonik</div>
+        <div class="card-head" style="font-size:20px;font-family:var(--sans);font-weight:700;letter-spacing:.02em;line-height:1.2;color:var(--white)">FOR FUNCTION.</div>
+        <div class="card-body">Body Large through Eyebrow. Regular (400) for body text. Bold (700) for eyebrow/label type only — never mid-sentence. Light (300) reserved for long-form editorial lede paragraphs where Aeonik follows a large PP Writer headline.</div>
+      </div>
+    </div>
+    <div class="pageno" style="color:#3A3A3A">08</div>
+  </div>
+</section>
+
+<!-- ══ 09 · TYPE IN USE ══ -->
+<section class="slide dark" id="typeuse">
+  <div class="pad" style="position:relative;overflow:hidden">
+    <span class="anchor"></span>
+    <img src="Assets/5x5 Images/_5x5 Treatment/MeetingRm1.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.22"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(47,47,47,.88) 0%,rgba(47,47,47,.75) 60%,rgba(47,47,47,.95) 100%)"></div>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+      <div class="eyebrow"><span class="n">09</span>Type in Use</div>
+      <div style="margin-top:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end">
+        <div>
+          <div class="eyebrow" style="color:#7F7F7F;margin-bottom:16px">Analytical Insight</div>
+          <h2 class="display" style="font-size:clamp(34px,4.8vw,58px);color:#FFFFFF;line-height:1.03">We empower human insight with rigorous analytics.</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <p style="font-family:var(--sans);font-weight:300;font-size:14px;line-height:1.65;color:var(--platinum)">From comprehensive market intelligence to ownership cost forecasting, we've transformed aircraft transaction journeys into a transparent, data-driven process.</p>
+          </div>
+          <div>
+            <p style="font-family:var(--sans);font-weight:300;font-size:14px;line-height:1.65;color:var(--platinum)">Backed by unparalleled expert support, our analytical edge isn't a feature — it's the foundation every recommendation is built on.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pageno" style="color:#3A3A3A">09</div>
+  </div>
+</section>
+
+<!-- ══ 10 · PHOTOGRAPHY ══ -->
+<section class="slide" id="photo">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">10</span>Photography</div>
+    <h2 class="display h3 mt4">Bespoke greyscale. No compromise.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">5x5's photography isn't desaturated — it's re-toned. Blacks map to Jet Black (#2F2F2F). Whites map to Platinum (#DDDDDD). The result is photography that lives inside the brand rather than beside it.</p>
+    <div class="photo-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_5x5 Treatment/5X5_image_53.jpg" alt="Business jet — head-on tarmac profile" style="object-position:center 55%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Aircraft exterior — head-on profile, wet tarmac</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-5.jpg" alt="Business client at jet window" style="filter:grayscale(100%) contrast(1.05);object-position:30% center"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Interior lifestyle — client in contemplation</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-11.jpg" alt="Jet tail assembly from below" style="filter:grayscale(100%) contrast(1.05);object-position:center 30%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Structural detail — tail assembly, upward angle</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-17.jpg" alt="Woman on tarmac, jet behind" style="filter:grayscale(100%) contrast(1.05);object-position:center 20%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Lifestyle — aspirational, tarmac portrait</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-16.jpg" alt="Woman with luggage, full jet visible" style="filter:grayscale(100%) contrast(1.05);object-position:20% center"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Environmental — wide format, tarmac context</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-2.jpg" alt="Engine nacelle close-up" style="filter:grayscale(100%) contrast(1.1);object-position:center 40%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Technical detail — engine nacelle, precision framing</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-6.jpg" alt="Woman writing with coffee in jet cabin" style="filter:grayscale(100%) contrast(1.05);object-position:center 35%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Interior lifestyle — working in flight</div>
+      </div>
+      <div class="photo-tile" style="min-height:240px">
+        <img src="Assets/5x5 Images/_5x5 Treatment/MeetingRm1.jpg" alt="5x5 advisory meeting room" style="object-position:center 30%"/>
+        <div class="photo-overlay"></div>
+        <div class="photo-cap">Advisory context — data-driven environment</div>
+      </div>
+    </div>
+    <div class="threeCol mt4">
+      <div class="info-card">
+        <div class="card-label">Treatment Recipe</div>
+        <div class="card-body">Convert to greyscale → remap blacks to #2F2F2F (Jet Black) → remap whites to #DDDDDD (Platinum) → apply subtle vignette at edges. The midtones compress naturally. In Photoshop: Hue/Saturation desaturate → Curves remap → Blend mode.</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Crop &amp; Framing</div>
+        <div class="card-body">Prefer wide-to-mid shots that convey environment and scale. For aviation: favor 3/4 profiles, cabin details, and cockpit geometry. For team: shoulder-up, neutral backgrounds. Avoid tight face crops and action shots.</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Don't</div>
+        <ul class="clean" style="margin-top:4px">
+          <li>Use full-color photography</li>
+          <li>Use stock that looks staged or "lifestyle"</li>
+          <li>Use images with strong warm-color content that fights the treatment</li>
+          <li>Crop to square unless for social avatars</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pageno">10</div>
+  </div>
+</section>
+
+<!-- ══ 10b · TREATMENT RECIPE ══ -->
+<section class="slide ghost" id="treatment">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">10b</span>Treatment Recipe</div>
+    <h2 class="display h3 mt4">Three tones. One standard.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">All 5x5 photography is treated. The three variants differ by contrast intensity, not by color. Choose based on surface and context.</p>
+    <div class="treatment-grid">
+      <div class="treatment-tile">
+        <div class="treatment-tile-img">
+          <img src="Assets/5x5 Images/_5x5 Treatment/5X5_image_55.jpg" alt="Standard treatment — aircraft tail on tarmac" style="object-position:center 40%"/>
+        </div>
+        <div class="treatment-tile-label">
+          <div class="tl-num">01</div>
+          <div class="tl-name">Standard</div>
+          <div class="tl-desc">Full Jet/Platinum remap. Default for all editorial, deck slides, and marketing. Clean, sophisticated, unambiguous.</div>
+        </div>
+      </div>
+      <div class="treatment-tile">
+        <div class="treatment-tile-img">
+          <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-3.jpg" alt="Elevated treatment — Gulfstream tail and engine" style="filter:grayscale(100%) contrast(1.25) brightness(0.85);object-position:center 30%"/>
+        </div>
+        <div class="treatment-tile-label">
+          <div class="tl-num">02</div>
+          <div class="tl-name">Elevated</div>
+          <div class="tl-desc">Higher contrast, deeper blacks. For cover photography, hero images, and dark-surface applications where drama is appropriate.</div>
+        </div>
+      </div>
+      <div class="treatment-tile">
+        <div class="treatment-tile-img">
+          <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-8.jpg" alt="Diffuse treatment — cabin interior, single seat" style="filter:grayscale(100%) contrast(0.88) brightness(1.18);object-position:center 40%"/>
+        </div>
+        <div class="treatment-tile-label">
+          <div class="tl-num">03</div>
+          <div class="tl-name">Diffuse</div>
+          <div class="tl-desc">Softer contrast, platinum-weighted. For background imagery, watermark-style usage, and light-surface documents where the photo supports rather than dominates.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pageno">10b</div>
+  </div>
+</section>
+
+<!-- ══ 11 · THE BRAND PATTERN ══ -->
+<section class="slide dark" id="signal">
+  <div class="pad" style="position:relative;overflow:hidden">
+    <span class="anchor"></span>
+
+    <div class="eyebrow" style="position:relative;z-index:1"><span class="n">11</span>The Brand Pattern</div>
+    <h2 class="display h3 mt4" style="color:var(--white);position:relative;z-index:1;max-width:20ch">The pattern isn't decoration. It's the brand in motion.</h2>
+    <p class="lede" style="margin-top:12px;margin-bottom:36px;position:relative;z-index:1">A dot-matrix field of organic flowing curves — drawn from the visual language of radar, waveform, and radio signal. It visualises signal itself: dense and directional, dissolving at the edges. Never used as decoration. Always used with purpose.</p>
+
+    <!-- ── TWO COLORWAYS ── -->
+    <div class="twoColEven" style="position:relative;z-index:1;margin-bottom:32px">
+
+      <!-- DARK: Platinum dots on Jet Black -->
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="position:relative;background:#2F2F2F;border-radius:5px 5px 0 0;overflow:hidden;height:300px">
+          <!-- Pattern — no gradient overlay, no blend mode, just the PNG at full strength -->
+          <img src="Assets/Pattern1_overdarkbkgd.png"
+               alt="Brand pattern on jet black"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0.75"/>
+          <!-- Content sits on top, z-index above -->
+          <div style="position:absolute;inset:0;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;z-index:1">
+            <svg style="width:48px;height:auto;color:#DDDDDD" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <div>
+              <div style="font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);color:#FFFFFF;line-height:1.1;letter-spacing:-.01em">More signal.<br/>Less noise.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:0 0 5px 5px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal)">Charcoal on Jet Black</span>
+          <span style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#3A3A3A">Standard</span>
+        </div>
+      </div>
+
+      <!-- LIGHT: Jet Black dots on Platinum/White -->
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="position:relative;background:#F4F4F4;border-radius:5px 5px 0 0;overflow:hidden;height:300px;border:1px solid var(--rule);border-bottom:none">
+          <!-- Pattern inverted: filter:invert(1) makes light dots → dark dots on white surface -->
+          <img src="Assets/Pattern1_overlightbkgd.png"
+               alt="Brand pattern on white"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0.65"/>
+          <!-- Content -->
+          <div style="position:absolute;inset:0;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;z-index:1">
+            <svg style="width:48px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <div>
+              <div style="font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);color:#2F2F2F;line-height:1.1;letter-spacing:-.01em">More signal.<br/>Less noise.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#EBEBEB;border-radius:0 0 5px 5px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--rule);border-top:none">
+          <span style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal)">Jet Black on Platinum</span>
+          <span style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)">Reversed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USAGE EXAMPLES ── -->
+    <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);margin-bottom:16px;position:relative;z-index:1">Usage examples</div>
+    <div class="threeCol" style="position:relative;z-index:1;margin-bottom:32px">
+
+      <!-- Usage 1: Interior page hero — dark photo, pattern top-right -->
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="position:relative;background:#2F2F2F;border-radius:4px 4px 0 0;overflow:hidden;height:200px">
+          <img src="Assets/5x5 Images/_5x5 Treatment/5X5_image_51.jpg"
+               alt="" aria-hidden="true"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0.45"/>
+          <!-- Pattern positioned top-right, no overlay on top of it -->
+          <img src="Assets/Pattern1_overdarkbkgd.png"
+               alt="" aria-hidden="true"
+               style="position:absolute;top:-15%;right:-20%;width:80%;height:auto;opacity:0.7"/>
+          <!-- Content -->
+          <div style="position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;z-index:1">
+            <div style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#5A5A5A;margin-bottom:6px">AIRCRAFT ADVISORY</div>
+            <div style="font-family:var(--serif);font-size:16px;color:#FFFFFF;line-height:1.2">Aircraft Trading.<br/>Loud &amp; Clear.</div>
+          </div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:0 0 4px 4px;padding:10px 14px">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)">Interior page hero</div>
+          <div style="font-size:11px;color:#3A3A3A;margin-top:3px;line-height:1.4">Pattern top-right, behind all content. Position off-canvas so curves dissolve naturally.</div>
+        </div>
+      </div>
+
+      <!-- Usage 2: Print / document cover — white bg, inverted pattern -->
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="position:relative;background:#FFFFFF;border-radius:4px 4px 0 0;overflow:hidden;height:200px;border:1px solid var(--rule);border-bottom:none">
+          <!-- Pattern inverted, top-right quadrant -->
+          <img src="Assets/Pattern1_overlightbkgd.png"
+               alt="" aria-hidden="true"
+               style="position:absolute;top:-20%;right:-20%;width:85%;height:auto;opacity:0.55"/>
+          <!-- Content -->
+          <div style="position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;z-index:1">
+            <svg style="width:32px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <div style="margin-top:auto">
+              <div style="font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#AAAAAA;margin-bottom:6px">CAPABILITIES 2026</div>
+              <div style="font-family:var(--serif);font-size:18px;color:#2F2F2F;line-height:1.15">Aircraft Trading.<br/>Loud &amp; Clear.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#EBEBEB;border-radius:0 0 4px 4px;padding:10px 14px;border:1px solid var(--rule);border-top:none">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)">Print / document cover</div>
+          <div style="font-size:11px;color:#7F7F7F;margin-top:3px;line-height:1.4">Inverted for white surfaces. Same position — top-right, bleeding off edge.</div>
+        </div>
+      </div>
+
+      <!-- Usage 3: Social post — dark, pattern fills more of the frame -->
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="position:relative;background:#2F2F2F;border-radius:4px 4px 0 0;overflow:hidden;height:200px">
+          <!-- Pattern centered, larger fill for social context -->
+          <img src="Assets/Pattern1_overdarkbkgd.png"
+               alt="" aria-hidden="true"
+               style="position:absolute;bottom:-20%;right:-15%;width:90%;height:auto;opacity:0.65"/>
+          <!-- Content -->
+          <div style="position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;z-index:1">
+            <svg style="width:28px;height:auto;color:#DDDDDD" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <div>
+              <div style="font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#5A5A5A;margin-bottom:8px">NEW TRANSACTION</div>
+              <div style="font-family:var(--serif);font-size:16px;color:#FFFFFF;line-height:1.2">Hawker 400XP.<br/>Placed.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:0 0 4px 4px;padding:10px 14px">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)">Social / announcement</div>
+          <div style="font-size:11px;color:#3A3A3A;margin-top:3px;line-height:1.4">Pattern bottom-right, larger fill ratio. Curves anchor the composition.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COMPOSITION RULES ── -->
+    <div class="twoColEven" style="position:relative;z-index:1">
+      <div class="info-card" style="background:var(--rule-dark);border-color:var(--rule-dark)">
+        <div class="card-label">Composition rules</div>
+        <ul class="clean dark" style="margin-top:4px">
+          <li>Always sits behind content — never in front of type or UI</li>
+          <li>Position off-canvas, top-right or bottom-right. Let it bleed and dissolve.</li>
+          <li>Curves flow diagonally — never stacked horizontally</li>
+          <li>Dots must dissolve at edges — no hard crop of the pattern field</li>
+          <li>Never stretch, tile, or recolor the pattern</li>
+        </ul>
+      </div>
+      <div class="info-card" style="background:var(--rule-dark);border-color:var(--rule-dark)">
+        <div class="card-label">Where it appears</div>
+        <ul class="clean dark" style="margin-top:4px">
+          <li>Interior page heroes — top-right quadrant, behind all content</li>
+          <li>Document &amp; deck covers — standard or reversed colorway</li>
+          <li>Social templates — larger fill, bottom-right anchor</li>
+          <li>Footer areas &amp; section dividers in long-form documents</li>
+          <li>Never on photographs — pattern lives on flat color surfaces only</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pageno" style="color:#3A3A3A">11</div>
+  </div>
+</section>
+
+
+<!-- ══ 12 · APPLICATIONS ══ -->
+<section class="slide" id="applications">
+  <div class="pad tall">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">12</span>Applications</div>
+    <h2 class="display h3 mt4">The brand in the field.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">The brand in the wild — print collateral, apparel, and web, each grounded in the monochromatic palette, PP Writer and Aeonik, and the brand pattern at work.</p>
+
+    <div class="app-grid">
+
+      <!-- Print Collateral: crop into the white one-pager document -->
+      <div class="app-tile">
+        <div style="position:relative;overflow:hidden;height:300px;background:#1A1A1A">
+          <img src="styleguide/23 - Print.jpg" alt="5x5 print collateral one-pager"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 28%"/>
+        </div>
+        <div class="app-tile-label">Print collateral — capabilities one-pager &amp; business card</div>
+      </div>
+
+      <!-- Apparel: crop tight into the polo chest logo area -->
+      <div class="app-tile">
+        <div style="position:relative;overflow:hidden;height:300px;background:#1A1A1A">
+          <img src="styleguide/24 - Apparel.jpg" alt="5x5 branded polo shirt"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%"/>
+        </div>
+        <div class="app-tile-label">Apparel — branded polo, jet black with platinum mark</div>
+      </div>
+
+      <!-- Website Desktop: crop into the browser/site screenshot -->
+      <div class="app-tile">
+        <div style="position:relative;overflow:hidden;height:300px;background:#1A1A1A">
+          <img src="styleguide/25 - Website Desktop.jpg" alt="5x5 website desktop mockup"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 18%"/>
+        </div>
+        <div class="app-tile-label">Website — desktop, 5x5trading.com</div>
+      </div>
+
+      <!-- Website Mobile: crop into the phone screens -->
+      <div class="app-tile">
+        <div style="position:relative;overflow:hidden;height:300px;background:#1A1A1A">
+          <img src="styleguide/26 - Website Mobile.jpg" alt="5x5 website mobile mockup"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 25%"/>
+        </div>
+        <div class="app-tile-label">Website — mobile, 5x5trading.com</div>
+      </div>
+
+    </div>
+    <div class="pageno">12</div>
+  </div>
+</section>
+
+<!-- ══ 13 · SOCIAL & PROMO ══ -->
+<section class="slide ghost" id="social">
+  <div class="pad">
+    <span class="anchor"></span>
+    <div class="eyebrow"><span class="n">13</span>Social &amp; Promo</div>
+    <h2 class="display h3 mt4">Four templates. One signal.</h2>
+    <p class="lede" style="margin-top:10px;margin-bottom:28px">LinkedIn is 5x5's primary social channel. All templates are designed for 4:5 feed posts and 9:16 stories. The signal wave appears in every template — never centered, always horizontal, always behind copy.</p>
+    <div class="social-grid">
+      <!-- Announcement -->
+      <div class="social-tile" style="aspect-ratio:4/5;padding:24px">
+        <img src="Assets/Pattern1_overdarkbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-20%;right:-20%;width:90%;height:auto;opacity:.80;pointer-events:none"/>
+        <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+          <svg style="width:32px;height:auto;color:#DDDDDD" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+          <div style="margin-top:auto">
+            <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#5A5A5A;margin-bottom:10px">New Transaction</div>
+            <div style="font-family:var(--serif);font-size:22px;color:#FFFFFF;line-height:1.15">Hawker 400XP.<br/>Placed.</div>
+            <div style="font-size:11px;color:#7F7F7F;margin-top:10px;font-family:var(--sans)">Our team closed another complex transaction — data-driven, client-first.</div>
+          </div>
+          <div style="margin-top:20px;padding-top:14px;border-top:1px solid #3A3A3A;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A">#5x5AircraftTrading · IADA</div>
+        </div>
+      </div>
+      <!-- Quote post -->
+      <div class="social-tile light" style="aspect-ratio:4/5;padding:24px">
+        <img src="Assets/Pattern1_overlightbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-20%;right:-20%;width:90%;height:auto;opacity:.65;pointer-events:none"/>
+        <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+          <div style="font-size:52px;line-height:.8;font-family:var(--serif);color:var(--steel)">"</div>
+          <div style="font-family:var(--serif);font-size:18px;color:var(--jet);line-height:1.35;flex:1;display:flex;align-items:center">The market is moving. We'll tell you exactly where.</div>
+          <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:10px">
+            <svg style="width:28px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)">5x5 Aircraft Trading</div>
+          </div>
+        </div>
+      </div>
+      <!-- Aircraft feature -->
+      <div class="social-tile" style="aspect-ratio:4/5;padding:0;overflow:hidden">
+        <img src="Assets/5x5 Images/_Greyscale (Needs 5x5 treatment)/bw_5x5-20.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:.40;filter:grayscale(100%) contrast(1.1)"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(47,47,47,.95) 0%,rgba(47,47,47,.25) 60%)"></div>
+        <div style="position:relative;z-index:1;padding:24px;display:flex;flex-direction:column;height:100%">
+          <div style="margin-top:auto">
+            <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#5A5A5A;margin-bottom:8px">Now Available</div>
+            <div style="font-family:var(--serif);font-size:20px;color:#FFFFFF;line-height:1.1">Hawker<br/>400XP</div>
+            <div style="display:flex;gap:16px;margin-top:12px">
+              <div><div style="font-size:9px;letter-spacing:.1em;color:#5A5A5A">YEAR</div><div style="font-size:13px;font-family:var(--serif);color:#DDDDDD">2008</div></div>
+              <div><div style="font-size:9px;letter-spacing:.1em;color:#5A5A5A">HOURS</div><div style="font-size:13px;font-family:var(--serif);color:#DDDDDD">3,821</div></div>
+            </div>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid #3A3A3A;margin-top:16px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A">5x5trading.com</div>
+        </div>
+      </div>
+      <!-- Insight post -->
+      <div class="social-tile" style="aspect-ratio:4/5;padding:24px;background:#F4F4F4;color:#2F2F2F;border:1px solid #E8E8E8">
+        <img src="Assets/Pattern1_overlightbkgd.png" alt="" aria-hidden="true" style="position:absolute;bottom:-20%;right:-20%;width:90%;height:auto;opacity:.65;pointer-events:none"/>
+        <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
+          <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:12px">Market Insight</div>
+          <div style="font-family:var(--serif);font-size:16px;color:var(--jet);line-height:1.3;flex:1">Pre-owned mid-cabin inventory is tightening. What that means for buyers in Q3.</div>
+          <div style="background:#2F2F2F;padding:12px 14px;border-radius:3px;margin-top:12px">
+            <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#DDDDDD">Read the analysis →</div>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:8px">
+            <svg style="width:24px;height:auto;color:#2F2F2F" viewBox="0 0 101 30.07"><use href="#mark"/></svg>
+            <span style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal)">5x5 Aircraft Trading</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pageno">13</div>
+  </div>
+</section>
+
+<!-- ══ ENDPLATE ══ -->
+<div class="endplate">
+  <div>5x5 Aircraft Trading — Brand Guidelines · v2.1 · May 2026</div>
+  <div>IADA Accredited · 5x5airtrade.com</div>
+</div>
+
+</main>
+</div><!-- .layout -->
+
+<script>
+// ─── Mobile nav ───
+(function(){
+  const trigger=document.getElementById('menuTrigger'),nav=document.getElementById('mainNav'),backdrop=document.getElementById('navBackdrop');
+  if(!trigger||!nav||!backdrop)return;
+  const close=()=>{nav.classList.remove('open');backdrop.classList.remove('show');trigger.classList.remove('open');trigger.setAttribute('aria-expanded','false')};
+  const open=()=>{nav.classList.add('open');backdrop.classList.add('show');trigger.classList.add('open');trigger.setAttribute('aria-expanded','true')};
+  trigger.addEventListener('click',()=>nav.classList.contains('open')?close():open());
+  backdrop.addEventListener('click',close);
+  nav.addEventListener('click',e=>{if(e.target.closest('a.item'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+
+// ─── Active nav state (IntersectionObserver) ───
+const navItems=document.querySelectorAll('.nav a.item');
+const slides=Array.from(navItems).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      navItems.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px',threshold:0});
+slides.forEach(s=>obs.observe(s));
+
+// No canvas wave renderer — brand pattern is served as a live PNG asset from 5x5trading.com
+</script>
+</body>
+</html>
